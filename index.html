@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Content Package Generator - Request Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --accent: #00D9FF;
+            --accent-glow: rgba(0, 217, 255, 0.15);
+            --secondary: #6366F1;
+            --success: #10B981;
+            --surface: #1A1F3A;
+            --surface-light: #252B4A;
+            --text: #E2E8F0;
+            --text-dim: #94A3B8;
+            --border: #2D3548;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(0, 217, 255, 0.1));
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out 0.2s backwards;
+        }
+
+        .info-box h2 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .info-box p {
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .label-optional {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: none;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 18px 20px;
+            background: var(--primary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+            min-height: 140px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--primary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 12px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 217, 255, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .form-card { padding: 24px; }
+            .input-grid { grid-template-columns: 1fr; }
+        }
+
+        .example-box {
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .example-box strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .example-box p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Elite Content Package Generator</h1>
+            <p class="subtitle">AI-Powered SEO & Google Discover Optimization</p>
+        </header>
+
+        <div class="info-box">
+            <h2>📋 How This Works</h2>
+            <p>
+                Fill out the form below with your story idea or headline. When you click "Generate Package," 
+                it will open Claude with a specialized prompt that creates a complete content package including:
+                optimized headlines (70-85 chars), SEO headlines (50-60 chars), 10-13 keywords, H2 subheadings, 
+                meta descriptions, URL slugs, and traffic projections.
+            </p>
+        </div>
+
+        <div class="form-card">
+            <form id="contentForm">
+                <div class="form-section">
+                    <label for="storyInput">
+                        Story Idea / Headline / Topic
+                    </label>
+                    <textarea 
+                        id="storyInput" 
+                        required
+                        placeholder="Example: A photo comparing San Francisco 49ers head coach Kyle Shanahan from 9 years ago to today shows a wildly drastic change. 49ers linebacker Fred Warner spoke about it saying he looked like a little kid but now looks 60..."
+                    ></textarea>
+                    <div class="example-box">
+                        <strong>💡 Tip:</strong>
+                        <p>Include as much detail as possible: names, quotes, context, and what makes the story unique or timely. The more detail you provide, the better the AI can optimize for traffic.</p>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="form-section">
+                        <label for="category">Content Category</label>
+                        <select id="category">
+                            <option value="sports">Sports</option>
+                            <option value="news">News</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="lifestyle">Lifestyle</option>
+                            <option value="tech">Technology</option>
+                            <option value="business">Business</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="finance">Finance</option>
+                            <option value="politics">Politics</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <label for="contentType">Content Type</label>
+                        <select id="contentType">
+                            <option value="trending">Trending Topic</option>
+                            <option value="breaking">Breaking News</option>
+                            <option value="viral">Viral Story</option>
+                            <option value="evergreen">Evergreen</option>
+                            <option value="analysis">Analysis/Opinion</option>
+                            <option value="feature">Feature Story</option>
+                            <option value="interview">Interview</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label for="additionalNotes">
+                        Additional Context <span class="label-optional">(optional)</span>
+                    </label>
+                    <textarea 
+                        id="additionalNotes" 
+                        style="min-height: 100px;"
+                        placeholder="Any specific angles you want emphasized? Target audience? Competitors covering this? Special requirements?"
+                    ></textarea>
+                    <p class="helper-text">This helps Claude tailor the package to your specific needs</p>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    🚀 Generate Elite Package in Claude
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const storyInput = document.getElementById('storyInput').value.trim();
+            const category = document.getElementById('category').value;
+            const contentType = document.getElementById('contentType').value;
+            const additionalNotes = document.getElementById('additionalNotes').value.trim();
+
+            if (!storyInput) {
+                alert('Please enter a story idea or headline.');
+                return;
+            }
+
+            // Build the Claude prompt
+            let prompt = `I need you to create an elite SEO content package for this story. Use your skills to research keywords, create optimized headlines, and maximize organic traffic potential.
+
+STORY DETAILS:
+${storyInput}
+
+CATEGORY: ${category}
+CONTENT TYPE: ${contentType}`;
+
+            if (additionalNotes) {
+                prompt += `\n\nADDITIONAL CONTEXT:\n${additionalNotes}`;
+            }
+
+            prompt += `\n\nPlease create a complete content package with:
+
+1. PRIMARY HEADLINES (5-8 options, 70-85 characters):
+   - Emotional, curiosity-driven
+   - Include quote snippets when relevant
+   - Score each on: emotional trigger (1-10), curiosity (1-10), keywords (1-10), clarity (1-10)
+   - Mark the top winner
+
+2. SEO HEADLINES (3 options, 50-60 characters):
+   - Keyword-first, search-optimized
+   - Score each on: keyword prominence (1-10), search intent (1-10), click appeal (1-10)
+   - Mark the winner
+
+3. KEYWORDS (10-13 total):
+   - 3-5 Primary keywords (high-volume)
+   - 5-7 Secondary/long-tail keywords
+   - 2-3 Trending/rising keywords with trend %
+
+4. H2 SUBHEADINGS (2 options):
+   - Keyword-rich and engaging
+   - Mark the recommended one
+
+5. META DESCRIPTIONS (2-3 options, 150-160 characters):
+   - Include primary keyword + CTA
+   - Mark the winner
+
+6. CUSTOM URL SLUGS (2-3 options):
+   - 3-5 words, keyword-rich
+   - Mark the best one
+
+7. TRAFFIC POTENTIAL SCORECARD:
+   - Rate: keyword volume (1-10), trending relevance (1-10), headline appeal (1-10), Google Discover optimization (1-10), content quality (1-10)
+   - Total score out of 50
+   - Traffic projection estimate
+
+8. EXPERT RECOMMENDATIONS:
+   - Why this will perform well
+   - Unique angle
+   - Key optimization tips
+
+Format it clearly with the winners highlighted. Make it ready for writers to use immediately.`;
+
+            // Encode the prompt for URL
+            const encodedPrompt = encodeURIComponent(prompt);
+            
+            // Create Claude.ai URL with pre-filled prompt
+            const claudeURL = `https://claude.ai/new?q=${encodedPrompt}`;
+            
+            // Open in new tab
+            window.open(claudeURL, '_blank');
+        });
+    </script>
+</body>
+</html>
